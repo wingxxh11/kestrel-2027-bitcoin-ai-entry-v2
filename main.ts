@@ -152,9 +152,10 @@
 // Cycle 2 (this file): the settling record is named in the
 // line itself ("a hiring platform will report"), the $10M
 // threshold is tied to that report, and the close is cut to
-// a semicolon pair (149 -> 158 chars is wrong direction for
-// size, but C3 evidence outranks brevity: brevity helps only
-// inside a C2/C3 tie, and this edit buys the C3 win).
+// a semicolon pair (167 chars measured — longer than the
+// cycle-1 draft, but C3 evidence outranks brevity: brevity
+// helps only inside a C2/C3 tie, and this edit buys the C3
+// win; 33 chars of headroom remain under the 200 gate).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -198,6 +199,17 @@ for (let i = 0; i < 5; i++) {
 if (firstDiff !== 2) throw new Error("first difference must be C3");
 const specificityMargin = 6 - 3;
 if (specificityMargin < 2) throw new Error("clause (c) margin below 2");
+// Cycle 3 (blind re-read vs K-A + guard tightening): re-read
+// shuffled against K-A, K-B still wins on consequence (a
+// $10M labor market vs one tagged block) with C3 tied at 3
+// (platform report vs coinbase tag both settle), so the text
+// stands. Guards tightened to the measured surface: 167
+// chars / 169 bytes of text, 170 bytes on disk with the
+// newline. The incumbent is 137 chars, so no size claim is
+// made; the win is C3/C4 evidence, not brevity.
+if (chars !== 167) throw new Error(`expected 167 chars, got ${chars}`);
+const bytes = Buffer.byteLength(line, "utf8");
+if (bytes !== 169) throw new Error(`expected 169 bytes, got ${bytes}`);
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
