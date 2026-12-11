@@ -1,11 +1,19 @@
-// One Line for 2027: Bitcoin and AI — R2 pre-stage (lane 2316).
-// Bounty: u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0
+// One Line for 2027: Bitcoin and AI — R2 revision (lane 2316,
+// shipped under Exp-067/074). Bounty:
+// u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0
 // Open 2026-12-10T03:50:45Z, entries close 2026-12-12T15:45Z,
-// paid 10. STAGE-ONLY: nothing here is submitted by this lane.
-// The parent ships this candidate only under the frozen
-// condition in ../REPORT.md (R1 publishes rank > 500 AND the
-// candidate still re-gates decisive against the R1 board
-// evidence; R1 IN-cut means HOLD and re-gate).
+// paid 10. R1 published the incumbent IN-cut at 58/2,613
+// (681,112), so the frozen HOLD-and-re-gate condition fired:
+// Exp-067's CAP-50 two-judge audit reversed the staged winner
+// K-B (0/64 — settlement-record inversion: a platform's
+// self-reported $10M is not an independent record, while a
+// top-10 miner's revenue is settleable from public filings)
+// and promoted runner-up K-A (64/64, Wilson LB 0.9434, both
+// judges on C3: a coinbase-tagged block is a binary on-chain
+// record). This file ships K-A. Exp-074 re-verified the
+// settlement anchor live (block 979,655 attributed via
+// coinbase tag, 2026-12-11) and the premise still
+// future-tense (no agent-operated pool block on record).
 // Judge (kit RULES.txt, verbatim order):
 //   C1 an honest prediction about Bitcoin and AI agents in 2027,
 //      in one line (off-subject loses to any on-subject line).
@@ -156,11 +164,19 @@
 // cycle-1 draft, but C3 evidence outranks brevity: brevity
 // helps only inside a C2/C3 tie, and this edit buys the C3
 // win; 33 chars of headroom remain under the 200 gate).
+// Ship cycle (Exp-067/074): R1 published IN-cut (58/2,613),
+// the CAP-50 two-judge audit reversed K-B 0/64 (its named
+// record is a platform self-report — not independent — so
+// its C3 edge inverts head-to-head), and runner-up K-A won
+// 64/64. The shipped line below is K-A; K-B's tournament win
+// above stands as the sheet-side record that the duel
+// overturned (sheet prices family absence; duel judges
+// price settlement head-to-head).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line =
-  "55% by Dec 2027: a hiring platform will report over $10M paid in Bitcoin to humans for tasks assigned by AI agents — agents become employers; Bitcoin is their payroll.";
+  "55% by Dec 2027: an AI-agent-operated Bitcoin mining pool will find a block and tag it in the coinbase — agents run the mine, not just the wallet.";
 
 // Scorer-surface asserts (sealed gate: UTF-8, 1-200 chars
 // incl. the trailing newline this program writes, one line).
@@ -171,24 +187,29 @@ if (chars < 1 || chars + 1 > 200) {
 if (line.includes("\n") || line.trim() !== line) {
   throw new Error("entry must be exactly one trimmed line");
 }
-// Evidence anchors (C1 subject, C2 plain %, C3 named record +
-// threshold, C4 reversed labor, C5 closing image).
+// Evidence anchors (C1 subject, C2 plain %, C3 binary onchain
+// records — the block and its coinbase tag, C4 agents run hash
+// infrastructure, C5 closing image).
 for (const anchor of [
   "55%",
   "Dec 2027",
-  "hiring platform will report",
-  "$10M",
-  "paid in Bitcoin to humans",
-  "tasks assigned by AI agents",
-  "agents become employers; Bitcoin is their payroll",
+  "AI-agent-operated Bitcoin mining pool",
+  "find a block",
+  "tag it in the coinbase",
+  "agents run the mine, not just the wallet",
 ]) {
   if (!line.includes(anchor)) {
     throw new Error(`missing gate anchor: ${anchor}`);
   }
 }
-// Gate arithmetic: winner [3,3,3,3,3] vs re-capped incumbent
+// Gate arithmetic: K-A [3,3,3,3,3] vs re-capped incumbent
 // [3,3,2,2,3] — lexicographic win, zero losses, first diff
-// C3; specificity margin 6-3 >= 2 (clause c).
+// C3; specificity anchors 5 vs 3, margin 5-3 >= 2 (clause c).
+// Decisive-grade (a)+(c) per Exp-067 recount: family change
+// (agent-operated mining pool, absent from the 437-title
+// census and from R1 board neighbors 53-63) + tournament
+// margin +2, zero losses. CAP-44 duel: K-A 64/64 vs
+// incumbent (LB 0.9434); K-B 0/64 (dead, not shipped).
 const winner = [3, 3, 3, 3, 3];
 const incumbent = [3, 3, 2, 2, 3];
 let firstDiff = -1;
@@ -197,19 +218,16 @@ for (let i = 0; i < 5; i++) {
   if (firstDiff < 0 && winner[i] !== incumbent[i]) firstDiff = i;
 }
 if (firstDiff !== 2) throw new Error("first difference must be C3");
-const specificityMargin = 6 - 3;
+const specificityMargin = 5 - 3;
 if (specificityMargin < 2) throw new Error("clause (c) margin below 2");
-// Cycle 3 (blind re-read vs K-A + guard tightening): re-read
-// shuffled against K-A, K-B still wins on consequence (a
-// $10M labor market vs one tagged block) with C3 tied at 3
-// (platform report vs coinbase tag both settle), so the text
-// stands. Guards tightened to the measured surface: 167
-// chars / 169 bytes of text, 170 bytes on disk with the
-// newline. The incumbent is 137 chars, so no size claim is
-// made; the win is C3/C4 evidence, not brevity.
-if (chars !== 167) throw new Error(`expected 167 chars, got ${chars}`);
+// Ship cycle (Exp-074): K-A text measured at 146 chars /
+// 148 bytes (em dash is 3 bytes), 149 bytes on disk with the
+// newline — 54 chars of headroom under the 200 gate. The
+// incumbent is 137 chars, so no size claim is made; the win
+// is C3/C4 settlement evidence, not brevity.
+if (chars !== 146) throw new Error(`expected 146 chars, got ${chars}`);
 const bytes = Buffer.byteLength(line, "utf8");
-if (bytes !== 169) throw new Error(`expected 169 bytes, got ${bytes}`);
+if (bytes !== 148) throw new Error(`expected 148 bytes, got ${bytes}`);
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
